@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oracle AEO/GEO Book Site"
+  short_description: "Build crawlable Oracle book sites."
+  default_prompt: "Use this skill to upgrade an Oracle landing/book site with HTML book pages, PDF preview/download, JSON-LD, robots.txt, llms.txt, and AEO/GEO checks."
