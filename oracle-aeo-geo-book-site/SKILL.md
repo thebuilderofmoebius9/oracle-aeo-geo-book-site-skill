@@ -27,9 +27,10 @@ For each book or long-form artifact, implement one real HTML route:
   short answer / summary
   intro / preface
   full or substantial Markdown-rendered content
+  internal related links / more books
   PDF.js preview or native local PDF fallback
   Download PDF button
-  Source code / proof link as secondary
+  Source code / proof link last because it leaves the site
 ```
 
 Do not rely on canvas/PDF alone for content discoverability. Search engines and LLM crawlers need text in HTML.
@@ -49,17 +50,15 @@ Use this order unless the existing design has a better local pattern:
    - render real Markdown as semantic HTML
    - preserve h2/h3 hierarchy
    - add paragraphs, lists, code blocks, quotes where useful
-4. **PDF area**
+4. **Internal continuation links**
+   - link to related books, workshops, siblings, or gallery before any repo/source link
+5. **PDF area**
    - label as `Preview PDF`
+   - keep `Download PDF` and `Preview PDF` near the PDF area, below the HTML content
    - use PDF.js canvas if already installed; otherwise use a local PDF link/download first
    - keep PDF same-origin when possible
-5. **Actions**
-   - primary: `อ่านในเว็บ`
-   - secondary: `Preview PDF`
-   - secondary: `Download PDF`
-   - tertiary/proof: `Source code / ออกนอกเว็บ`
-6. **Cross-links**
-   - link to related books, workshops, siblings, gallery, and source proof
+6. **External source/proof link**
+   - put GitHub repo, raw Markdown, and other outbound proof links last/bottom because they take readers out of the site
 
 ## AEO/GEO Checklist
 
@@ -81,7 +80,7 @@ Add only the pieces that fit the site; skip speculative extras.
 [ ] canonical URL exists or framework site config sets it
 [ ] OG/Twitter metadata exists for social sharing
 [ ] internal links connect family/sibling sites and related content
-[ ] source/proof links are secondary and clearly marked as leaving the site
+[ ] source/proof links are last/bottom and clearly marked as leaving the site
 [ ] build passes
 [ ] internal link check has 0 missing links
 [ ] generated dist contains expected JSON-LD and crawler files
